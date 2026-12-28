@@ -164,14 +164,14 @@
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // مقادیر firebaseConfig پروژه AMC QC خود را اینجا قرار دهید:
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_AUTH_DOMAIN",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_STORAGE_BUCKET",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyBgkfQeWzH4xF0AIs89sA-6ZhAXm...", // <-- اگر در اسکرین‌شات کوتاه بود، کل apiKey واقعی را از همان دکمه Copy در Firebase بگذارید
+      authDomain: "amc-qc.firebaseapp.com",
+      projectId: "amc-qc",
+      storageBucket: "amc-qc.firebasestorage.app",
+      messagingSenderId: "998599036068",
+      appId: "1:998599036068:web:16223d7e9170bc3e9faa31",
+      measurementId: "G-6ECG1HXRC7"
     };
 
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -199,14 +199,12 @@
       el.textContent = "";
     }
 
-    // تم
     const themeBtn = document.getElementById("themeBtn");
     themeBtn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
     });
 
-    // تب‌ها
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-tab");
@@ -216,7 +214,6 @@
       });
     });
 
-    // ورود
     const loginForm = document.getElementById("loginForm");
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -240,12 +237,10 @@
       }
     });
 
-    // خروج
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    // پایش وضعیت نشست
     onAuthStateChanged(auth, async (user) => {
       const loginCard = document.getElementById("loginCard");
       const dashboardCard = document.getElementById("dashboardCard");
@@ -296,7 +291,6 @@
       }
     });
 
-    // ساخت کاربر جدید با Secondary App تا نشست مدیر کل قطع نشود
     document.getElementById("createUserForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg("usersMsg");
