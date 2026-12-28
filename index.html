@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه توسعه و ارزیابی سرمایه انسانی | آرمان موتور</title>
+<style>
+:root, [data-theme="light"] {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #f5f8fc;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --header-bg: #102746;
+  --header-text: #ffffff;
+  --header-sub: #c9d6e8;
+  --primary: #1765ad;
+  --primary-hover: #135490;
+  --secondary-bg: #e8eef5;
+  --secondary-text: #1c3550;
+  --notice-bg: #fff8e6;
+  --notice-text: #745315;
+  --notice-border: #fde68a;
+  --tag-bg: #e8f2ff;
+  --tag-text: #14538a;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --shadow: 0 6px 24px rgba(23, 32, 51, 0.06);
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --header-bg: #091120;
+  --header-text: #f8fafc;
+  --header-sub: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary-bg: #334155;
+  --secondary-text: #f1f5f9;
+  --notice-bg: #3b2f13;
+  --notice-text: #fde68a;
+  --notice-border: #6b531c;
+  --tag-bg: #1d3a5f;
+  --tag-text: #93c5fd;
+  --danger: #f87171;
+  --danger-bg: #3f1d1d;
+  --success: #4ade80;
+  --success-bg: #143625;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+[data-theme="emerald"] {
+  --bg: #f0f7f4;
+  --surface: #ffffff;
+  --surface-2: #e6f2ed;
+  --text: #0f2922;
+  --muted: #4b6b61;
+  --border: #cce0d7;
+  --header-bg: #0c3b2e;
+  --header-text: #ffffff;
+  --header-sub: #b7e4d3;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --secondary-bg: #dcebe5;
+  --secondary-text: #0f2922;
+  --notice-bg: #fff8e6;
+  --notice-text: #745315;
+  --notice-border: #fde68a;
+  --tag-bg: #d9f2ec;
+  --tag-text: #0f766e;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --shadow: 0 6px 24px rgba(12, 59, 46, 0.07);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .25s ease, color .25s ease;
+}
+header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+header h1 { font-size: 19px; margin: 0 0 4px; }
+header small { color: var(--header-sub); font-size: 12px; }
+.header-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.theme-switcher { display: flex; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 10px; gap: 4px; }
+.theme-btn {
+  background: transparent;
+  color: var(--header-sub);
+  border: 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.theme-btn.active { background: rgba(255,255,255,0.22); color: #fff; font-weight: bold; }
+.wrap { max-width: 1120px; margin: 26px auto; padding: 0 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.login { max-width: 440px; margin: 48px auto; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 6px 0; }
+label { display: block; font-size: 13px; font-weight: bold; margin: 14px 0 6px; }
+input, select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus, select:focus { border-color: var(--primary); }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+  transition: background .2s, opacity .2s;
+}
+button:hover:not(:disabled) { background: var(--primary-hover); }
+button.secondary { background: var(--secondary-bg); color: var(--secondary-text); }
+button.secondary:hover:not(:disabled) { opacity: .88; }
+button.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(180,35,24,.2); padding: 7px 12px; font-size: 12px; }
+button.success-btn { background: var(--success-bg); color: var(--success); border: 1px solid rgba(6,118,71,.2); padding: 7px 12px; font-size: 12px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.hidden { display: none !important; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 15px; font-size: 13px; line-height: 1.7; }
+.stat b { font-size: 22px; display: block; margin-bottom: 4px; color: var(--primary); }
+.topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  border: 1px solid var(--notice-border);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+.msg { font-size: 13px; margin-top: 12px; padding: 10px 12px; border-radius: 9px; display: none; }
+.msg.show { display: block; }
+.msg.error { background: var(--danger-bg); color: var(--danger); }
+.msg.success { background: var(--success-bg); color: var(--success); }
+.msg.info { background: var(--tag-bg); color: var(--tag-text); }
+.tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.tag.inactive { background: var(--danger-bg); color: var(--danger); }
+.tag.active { background: var(--success-bg); color: var(--success); }
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); color: var(--muted); font-weight: bold; }
+tr:last-child td { border-bottom: 0; }
+.nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>سامانه توسعه و ارزیابی سرمایه انسانی</h1>
+    <small>آرمان موتور | نسخه مدیریتی</small>
+  </div>
+  <div class="header-tools">
+    <div class="theme-switcher" aria-label="تغییر تم">
+      <button type="button" class="theme-btn" data-set-theme="light">روشن</button>
+      <button type="button" class="theme-btn" data-set-theme="dark">تاریک</button>
+      <button type="button" class="theme-btn" data-set-theme="emerald">سبز صنعتی</button>
+    </div>
+    <small id="sessionLabel">ورود به سامانه</small>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- صفحه ورود -->
+  <section id="loginView" class="card login">
+    <h2 style="margin-top:0">ورود کاربران</h2>
+    <p class="muted">کارکنان و متقاضیان جذب با شناسه اختصاصی و رمز عبور وارد می‌شوند.</p>
+    <form id="loginForm" novalidate>
+      <label for="userId">کد پرسنلی / شناسه کاربری (بخش قبل از @)</label>
+      <input id="userId" autocomplete="username" placeholder="مثلاً admin یا 1024" required>
+      <label for="password">رمز عبور</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+      <div class="actions">
+        <button id="loginBtn" type="submit" style="width:100%">ورود به سامانه</button>
+      </div>
+    </form>
+    <div id="loginMsg" class="msg" role="status"></div>
+    <div class="notice">حساب مهمان برای متقاضیان جذبِ هنوز استخدام‌نشده تعریف می‌شود. ایجاد حساب و تعیین نقش فقط توسط مدیر کل سامانه انجام می‌شود.</div>
+  </section>
+
+  <!-- صفحه اصلی پس از ورود -->
+  <section id="appView" class="hidden">
+    <div class="card topline">
+      <div>
+        <h2 id="welcome" style="margin:0 0 8px"></h2>
+        <span id="roleTag" class="tag"></span>
+        <span id="unitTag" class="tag hidden" style="margin-right:6px"></span>
+      </div>
+      <button id="logoutBtn" class="secondary" type="button">خروج از حساب</button>
+    </div>
+
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="dashboardTab">داشبورد</button>
+      <button type="button" class="tab-btn hidden" id="usersTabBtn" data-tab="usersTab">مدیریت کاربران و نقش‌ها</button>
+    </div>
+
+    <!-- تب داشبورد -->
+    <div id="dashboardTab">
+      <div class="card">
+        <h3 style="margin-top:0">نمای کلی سامانه</h3>
+        <div class="grid">
+          <div class="stat"><b>۶</b>حوزه سازمانی تحت پوشش</div>
+          <div class="stat"><b>۵</b>نقش کاربری تعریف‌شده</div>
+          <div class="stat"><b>۱۰ دقیقه</b>مهلت ویرایش پاسخ‌های غیرتخصصی</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">حوزه‌های سازمانی</h3>
+        <div class="grid" id="unitsGrid"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">سطح دسترسی من</h3>
+        <p id="accessText" class="muted"></p>
+      </div>
+    </div>
+
+    <!-- تب مدیریت کاربران (فقط super_admin و مشاهده برای hr_admin) -->
+    <div id="usersTab" class="hidden">
+      <div class="card" id="createUserCard">
+        <h3 style="margin-top:0">ایجاد کاربر جدید</h3>
+        <p class="muted">کاربر جدید هم‌زمان در Firebase Authentication و کالکشن <code>users</code> ثبت می‌شود بدون اینکه نشست فعلی شما قطع شود.</p>
+        <form id="createUserForm" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="newUserId">کد پرسنلی / شناسه (لاتین یا عدد)</label>
+              <input id="newUserId" placeholder="مثلاً hr01 یا 1042" required>
+            </div>
+            <div>
+              <label for="newDisplayName">نام و نام خانوادگی</label>
+              <input id="newDisplayName" placeholder="مثلاً علی رضایی" required>
+            </div>
+            <div>
+              <label for="newPassword">رمز عبور (حداقل ۶ کاراکتر)</label>
+              <input id="newPassword" type="password" placeholder="رمز اولیه" required>
+            </div>
+            <div>
+              <label for="newRole">نقش کاربری</label>
+              <select id="newRole">
+                <option value="employee">کارشناس (employee)</option>
+                <option value="unit_manager">مدیر واحد (unit_manager)</option>
+                <option value="hr_admin">ادمین منابع انسانی (hr_admin)</option>
+                <option value="guest">مهمان / متقاضی جذب (guest)</option>
+                <option value="super_admin">مدیر کل سامانه (super_admin)</option>
+              </select>
+            </div>
+            <div>
+              <label for="newUnitId">حوزه سازمانی</label>
+              <select id="newUnitId">
+                <option value="">بدون واحد مشخص (ستادی / مهمان)</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="createUserBtn" type="submit">ایجاد کاربر</button>
+          </div>
+        </form>
+        <div id="userActionMsg" class="msg" role="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="topline">
+          <h3 style="margin:0">لیست کاربران ثبت‌شده</h3>
+          <button type="button" id="refreshUsersBtn" class="secondary">بروزرسانی لیست</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نام و نام خانوادگی</th>
+                <th>ایمیل ورود</th>
+                <th>نقش</th>
+                <th>واحد سازمانی</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6" class="muted" style="text-align:center">در حال بارگذاری...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// ====== مقادیر واقعی Firebase پروژه خودتان را اینجا بگذارید ======
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+
+const units = [
+  { id: "product_industrial", name: "مهندسی محصول و صنایع" },
+  { id: "production_process", name: "مهندسی تولید و فرایند" },
+  { id: "tooling", name: "مهندسی ابزار" },
+  { id: "quality_incoming", name: "مهندسی کیفیت و کنترل کیفیت اقلام ورودی" },
+  { id: "qc_seat_line", name: "کنترل کیفیت خط تولید سالن‌های دراپ، روکش، فوم و مونتاژ صندلی" },
+  { id: "qc_metal_weld", name: "کنترل کیفیت خط تولید سالن فلزکاری و جوشکاری" }
+];
+
+const roleNames = {
+  super_admin: "مدیر کل سامانه",
+  hr_admin: "ادمین منابع انسانی",
+  unit_manager: "مدیر واحد",
+  employee: "کارشناس",
+  guest: "مهمان"
+};
+
+const accessMap = {
+  guest: "دسترسی متقاضی جذب به پرونده و ارزیابی‌های مجاز؛ بدون دسترسی به اطلاعات کارکنان و داشبوردهای داخلی.",
+  employee: "دسترسی به پرونده و اطلاعات شخصی.",
+  unit_manager: "دسترسی محدود به کارشناسان حوزه سازمانی خود.",
+  hr_admin: "دسترسی منابع انسانی مطابق مجوزهای تخصیص‌یافته و مشاهده/ویرایش کاربران غیرمدیرکل.",
+  super_admin: "دسترسی کامل مدیریتی، ایجاد کاربران جدید، تعیین نقش و فعال/غیرفعال‌سازی حساب‌ها."
+};
+
+const $ = id => document.getElementById(id);
+
+// ---- مدیریت تم ----
+const applyTheme = theme => {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("amc_hr_theme", theme);
+  document.querySelectorAll(".theme-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.setTheme === theme);
+  });
+};
+applyTheme(localStorage.getItem("amc_hr_theme") || "light");
+document.querySelectorAll(".theme-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+});
+
+// ---- پر کردن لیست واحدها ----
+$("unitsGrid").innerHTML = units.map(u => `<div class="stat">${u.name}</div>`).join("");
+const unitSelect = $("newUnitId");
+units.forEach(u => {
+  const opt = document.createElement("option");
+  opt.value = u.id;
+  opt.textContent = u.name;
+  unitSelect.appendChild(opt);
+});
+const getUnitName = id => (units.find(u => u.id === id) || {}).name || "—";
+
+// ---- تب‌ها ----
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    $("dashboardTab").classList.toggle("hidden", btn.dataset.tab !== "dashboardTab");
+    $("usersTab").classList.toggle("hidden", btn.dataset.tab !== "usersTab");
+    if (btn.dataset.tab === "usersTab") loadUsers();
+  });
+});
+
+// ---- ابزار نمایش پیام ----
+const showMsg = (elId, type, text) => {
+  const el = $(elId);
+  if (!text) {
+    el.className = "msg";
+    el.textContent = "";
+    return;
+  }
+  el.className = `msg show ${type}`;
+  el.textContent = text;
+};
+
+const normalizeLoginEmail = rawId => {
+  const clean = rawId.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  return clean ? `${clean}@login.armanmotor.com` : "";
+};
+
+// ---- راه‌اندازی Firebase ----
+const isPlaceholder = v => !v || v.includes("YOUR_");
+const configured = !isPlaceholder(firebaseConfig.apiKey) &&
+                   !isPlaceholder(firebaseConfig.projectId) &&
+                   !isPlaceholder(firebaseConfig.appId);
+
+let auth, db, secondaryAuth, currentUserProfile = null;
+if (!configured) {
+  showMsg("loginMsg", "error", "برای فعال‌سازی، مقادیر واقعی firebaseConfig را داخل همین فایل index.html قرار دهید.");
+  $("loginBtn").disabled = true;
+} else {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  // نمونه دوم برای ساخت کاربر جدید بدون قطع نشست مدیر کل
+  const secondaryApp = initializeApp(firebaseConfig, "SecondaryUserCreator");
+  secondaryAuth = getAuth(secondaryApp);
+}
+
+// ---- ورود ----
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!configured) return;
+  const email = normalizeLoginEmail($("userId").value);
+  const pw = $("password").value;
+  if (!email || !pw) {
+    showMsg("loginMsg", "error", "شناسه معتبر و رمز عبور را وارد کنید.");
+    return;
+  }
+  $("loginBtn").disabled = true;
+  showMsg("loginMsg", "info", "در حال بررسی ورود...");
+  try {
+    await signInWithEmailAndPassword(auth, email, pw);
+  } catch {
+    showMsg("loginMsg", "error", "ورود انجام نشد. شناسه و رمز را بررسی کنید یا با مدیر سامانه تماس بگیرید.");
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("logoutBtn").addEventListener("click", () => auth && signOut(auth));
+
+// ---- وضعیت احراز هویت ----
+if (configured) {
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      currentUserProfile = null;
+      $("loginView").classList.remove("hidden");
+      $("appView").classList.add("hidden");
+      $("sessionLabel").textContent = "ورود به سامانه";
+      return;
+    }
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (!snap.exists()) {
+        await signOut(auth);
+        showMsg("loginMsg", "error", "پروفایل کاربری در سیستم ثبت نشده است.");
+        return;
+      }
+      const p = snap.data();
+      if (p.active !== true) {
+        await signOut(auth);
+        showMsg("loginMsg", "error", "حساب کاربری شما غیرفعال است.");
+        return;
+      }
+      currentUserProfile = { uid: user.uid, ...p };
+      $("welcome").textContent = `خوش آمدید، ${p.displayName || "کاربر"}`;
+      $("roleTag").textContent = roleNames[p.role] || "کاربر";
+      $("sessionLabel").textContent = p.displayName || "کاربر";
+      $("accessText").textContent = accessMap[p.role] || "دسترسی محدود.";
+
+      if (p.unitId) {
+        $("unitTag").textContent = getUnitName(p.unitId);
+        $("unitTag").classList.remove("hidden");
+      } else {
+        $("unitTag").classList.add("hidden");
+      }
+
+      const canSeeUsers = p.role === "super_admin" || p.role === "hr_admin";
+      $("usersTabBtn").classList.toggle("hidden", !canSeeUsers);
+      $("createUserCard").classList.toggle("hidden", p.role !== "super_admin");
+
+      showMsg("loginMsg", "", "");
+      $("loginView").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+    } catch {
+      await signOut(auth);
+      showMsg("loginMsg", "error", "خطا در دریافت سطح دسترسی از سرور.");
+    }
+  });
+}
+
+// ---- ایجاد کاربر جدید توسط مدیر کل ----
+$("createUserForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!currentUserProfile || currentUserProfile.role !== "super_admin") return;
+  const rawId = $("newUserId").value.trim();
+  const email = normalizeLoginEmail(rawId);
+  const displayName = $("newDisplayName").value.trim();
+  const pw = $("newPassword").value;
+  const role = $("newRole").value;
+  const unitId = $("newUnitId").value;
+
+  if (!email || !displayName || pw.length < 6) {
+    showMsg("userActionMsg", "error", "شناسه لاتین/عددی، نام کامل و رمز عبور حداقل ۶ کاراکتری الزامی است.");
+    return;
+  }
+
+  $("createUserBtn").disabled = true;
+  showMsg("userActionMsg", "info", "در حال ثبت کاربر جدید...");
+  try {
+    const cred = await createUserWithEmailAndPassword(secondaryAuth, email, pw);
+    await setDoc(doc(db, "users", cred.user.uid), {
+      displayName,
+      email,
+      userCode: rawId.toLowerCase(),
+      role,
+      unitId,
+      active: true,
+      createdAt: serverTimestamp(),
+      createdBy: currentUserProfile.uid
+    });
+    await signOut(secondaryAuth);
+    $("createUserForm").reset();
+    showMsg("userActionMsg", "success", `کاربر «${displayName}» با شناسه ورود ${rawId.toLowerCase()} با موفقیت ساخته شد.`);
+    loadUsers();
+  } catch (err) {
+    const code = err && err.code ? err.code : "";
+    if (code === "auth/email-already-in-use") {
+      showMsg("userActionMsg", "error", "این شناسه کاربری قبلاً در Firebase ثبت شده است.");
+    } else if (code === "auth/weak-password") {
+      showMsg("userActionMsg", "error", "رمز عبور باید حداقل ۶ کاراکتر باشد.");
+    } else {
+      showMsg("userActionMsg", "error", "خطا در ایجاد کاربر: " + (err.message || "نامشخص"));
+    }
+  } finally {
+    $("createUserBtn").disabled = false;
+  }
+});
+
+// ---- بارگذاری لیست کاربران ----
+async function loadUsers() {
+  if (!currentUserProfile || (currentUserProfile.role !== "super_admin" && currentUserProfile.role !== "hr_admin")) return;
+  const tbody = $("usersTableBody");
+  tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center">در حال بارگذاری...</td></tr>`;
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center">کاربری یافت نشد.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map(u => {
+      const isMe = u.id === currentUserProfile.uid;
+      const canEdit = currentUserProfile.role === "super_admin" || (currentUserProfile.role === "hr_admin" && u.role !== "super_admin");
+      const statusBadge = u.active === true
+        ? `<span class="tag active">فعال</span>`
+        : `<span class="tag inactive">غیرفعال</span>`;
+      const actionBtn = isMe
+        ? `<span class="muted">حساب خودتان</span>`
+        : canEdit
+          ? `<button type="button" class="${u.active === true ? 'danger' : 'success-btn'}" data-toggle-uid="${u.id}" data-next-active="${u.active !== true}">${u.active === true ? 'غیرفعال‌سازی' : 'فعال‌سازی'}</button>`
+          : `<span class="muted">—</span>`;
+      return `<tr>
+        <td><b>${u.displayName || "—"}</b></td>
+        <td dir="ltr" style="text-align:right">${u.email || u.userCode || "—"}</td>
+        <td><span class="tag">${roleNames[u.role] || u.role || "—"}</span></td>
+        <td>${getUnitName(u.unitId)}</td>
+        <td>${statusBadge}</td>
+        <td>${actionBtn}</td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-toggle-uid]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const uid = btn.dataset.toggleUid;
+        const nextActive = btn.dataset.nextActive === "true";
+        btn.disabled = true;
+        try {
+          await updateDoc(doc(db, "users", uid), { active: nextActive });
+          showMsg("userActionMsg", "success", `وضعیت کاربر با موفقیت ${nextActive ? "فعال" : "غیرفعال"} شد.`);
+          loadUsers();
+        } catch {
+          showMsg("userActionMsg", "error", "خطا در تغییر وضعیت کاربر.");
+          btn.disabled = false;
+        }
+      });
+    });
+  } catch {
+    tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;color:var(--danger)">خطا در دریافت لیست کاربران از سرور.</td></tr>`;
+  }
+}
+
+$("refreshUsersBtn").addEventListener("click", loadUsers);
+</script>
+</body>
+</html>
